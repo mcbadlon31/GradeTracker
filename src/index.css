@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300;
+  }
+
+  /* Global dark mode overrides for common elements if not using utility classes everywhere */
+  .dark .bg-white {
+    @apply bg-slate-900 border-slate-800;
+  }
+
+  .dark .text-slate-900 {
+    @apply text-slate-100;
+  }
+
+  .dark .text-slate-800 {
+    @apply text-slate-200;
+  }
+
+  .dark .text-slate-700 {
+    @apply text-slate-300;
+  }
+
+  .dark .text-slate-600 {
+    @apply text-slate-400;
+  }
+
+
+
+  .dark .border-slate-200 {
+    @apply border-slate-800;
+  }
+
+  .dark .border-slate-100 {
+    @apply border-slate-800/50;
+  }
+
+  .dark .bg-slate-50 {
+    @apply bg-slate-950;
+  }
+
+  .dark .bg-slate-100 {
+    @apply bg-slate-900;
+  }
+
+  /* Modals and Cards */
+  .dark .shadow-sm {
+    @apply shadow-none border border-slate-800;
+  }
+}
+
+@media print {
+
+  aside,
+  button,
+  .dark-mode-toggle,
+  a[href^="/class"] {
+    display: none !important;
+  }
+
+  body,
+  main,
+  div {
+    background: white !important;
+    color: black !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .recharts-wrapper {
+    /* Force charts to render if possible or degrade gracefully */
+  }
+
+  /* Ensure page breaks don't cut content */
+  tr {
+    page-break-inside: avoid;
+  }
+}
